@@ -10,8 +10,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include "preview.h"
-LIBDRAGON_PREVIEW_HEADER
+#include "preview_header.h"
 
 typedef struct surface_s surface_t;
 typedef struct sprite_s sprite_t;

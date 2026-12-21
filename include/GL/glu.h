@@ -7,8 +7,7 @@
 #ifndef __LIBDRAGON_GLU_H
 #define __LIBDRAGON_GLU_H
 
-#include "preview.h"
-LIBDRAGON_PREVIEW_HEADER
+#include "preview_header.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -23,7 +23,7 @@
  *
  * There are three ways of marking an API as preview:
  *
- * * #LIBDRAGON_PREVIEW_HEADER locks a whole header. This is only meant for the
+ * * Including @c preview_header.h locks a whole header. This is only meant for the
  *   few headers that the user is expected to include explicitly (eg: GL/gl.h).
  * * #LIBDRAGON_PREVIEW_API locks a function.
  * * #LIBDRAGON_PREVIEW_SYM locks non-function
@@ -54,16 +54,6 @@
  *
  * True for both `LIBDRAGON_PREVIEW=1` (warning mode) and
  * `LIBDRAGON_PREVIEW=2` (fully unlocked).
- */
-
-/**
- * @def LIBDRAGON_PREVIEW_HEADER
- * @brief Gate a whole header when preview APIs are disabled
- *
- * Put this at the top of a header to make its inclusion an error (or a warning
- * in warning mode). Only use it for headers that are not reachable from
- * rdk.h, otherwise every stable project would fail to build. Mark single
- * entry points with #LIBDRAGON_PREVIEW_API or #LIBDRAGON_PREVIEW_SYM instead.
  */
 
 /**
@@ -120,37 +110,18 @@
 // it allows use of preview APIs so that libdragon can be built at all.
 #if defined(__LIBDRAGON_INTERNAL_BUILD)
 #define LIBDRAGON_HAVE_PREVIEW 1
-#define LIBDRAGON_PREVIEW_HEADER
 #define LIBDRAGON_PREVIEW_API
 #define LIBDRAGON_PREVIEW_SYM
 #elif defined(LIBDRAGON_PREVIEW) && (LIBDRAGON_PREVIEW) == 1
 #define LIBDRAGON_HAVE_PREVIEW 1
-// Whole-header gate: declare a deprecated unused object so including the
-// header warns, without tripping -Werror (n64.mk exempts deprecated-declarations).
-// Installed headers live on the compiler's system include path, where GCC
-// normally suppresses diagnostics — temporarily enable -Wsystem-headers so the
-// warning still fires. __LINE__ keeps the names unique across gated headers.
-#define __LIBDRAGON_PREVIEW_HEADER_PASTE2(a, b) a##b
-#define __LIBDRAGON_PREVIEW_HEADER_PASTE(a, b) __LIBDRAGON_PREVIEW_HEADER_PASTE2(a, b)
-#define __LIBDRAGON_PREVIEW_HEADER_IMPL(uniq) \
-    _Pragma("GCC diagnostic push") \
-    _Pragma("GCC diagnostic warning \"-Wsystem-headers\"") \
-    typedef int __attribute__((deprecated(__LIBDRAGON_PREVIEW_MSG_WARN))) \
-        __LIBDRAGON_PREVIEW_HEADER_PASTE(__libdragon_ph_t, uniq); \
-    static __LIBDRAGON_PREVIEW_HEADER_PASTE(__libdragon_ph_t, uniq) \
-        __LIBDRAGON_PREVIEW_HEADER_PASTE(__libdragon_ph_v, uniq) __attribute__((unused)); \
-    _Pragma("GCC diagnostic pop")
-#define LIBDRAGON_PREVIEW_HEADER __LIBDRAGON_PREVIEW_HEADER_IMPL(__LINE__)
 #define LIBDRAGON_PREVIEW_API __attribute__((deprecated(__LIBDRAGON_PREVIEW_MSG_WARN)))
 #define LIBDRAGON_PREVIEW_SYM __attribute__((deprecated(__LIBDRAGON_PREVIEW_MSG_WARN)))
 #elif defined(LIBDRAGON_PREVIEW) && (LIBDRAGON_PREVIEW) != 0
 #define LIBDRAGON_HAVE_PREVIEW 1
-#define LIBDRAGON_PREVIEW_HEADER
 #define LIBDRAGON_PREVIEW_API
 #define LIBDRAGON_PREVIEW_SYM
 #else
 #define LIBDRAGON_HAVE_PREVIEW 0
-#define LIBDRAGON_PREVIEW_HEADER __LIBDRAGON_PREVIEW_PRAGMA(GCC error __LIBDRAGON_PREVIEW_MSG)
 #define LIBDRAGON_PREVIEW_API __attribute__((error(__LIBDRAGON_PREVIEW_MSG), deprecated(__LIBDRAGON_PREVIEW_MSG)))
 #define LIBDRAGON_PREVIEW_SYM __attribute__((unavailable(__LIBDRAGON_PREVIEW_MSG)))
 #endif

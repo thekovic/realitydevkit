@@ -8,8 +8,7 @@
 #ifndef __LIBDRAGON_GL_INTEGRATION
 #define __LIBDRAGON_GL_INTEGRATION
 
-#include "preview.h"
-LIBDRAGON_PREVIEW_HEADER
+#include "preview_header.h"
 
 #ifdef __cplusplus
 extern "C" {

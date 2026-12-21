@@ -7,7 +7,7 @@
 #ifndef __LIBDRAGON_GL_ENUMS_H
 #define __LIBDRAGON_GL_ENUMS_H
 
-// No LIBDRAGON_PREVIEW_HEADER here: this header is only reached through gl.h,
+// No preview_header.h gate here: this header is only reached through gl.h,
 // which already reports the error. Gating it as well would just report it twice.
 
 #define GL_BYTE                                         0x1400
